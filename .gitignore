@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+data/raw/
+.ingest/
+*.joblib
+results/batch/
+!results/batch_v1/models/*/model.joblib
