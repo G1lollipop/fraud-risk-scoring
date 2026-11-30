@@ -1,0 +1,50 @@
+{
+  "date": "2018-06-04",
+  "data_revision": "6e67dbd0a3bfe0d7ec33abc4bce5f37cd4ff0d6a",
+  "window": "development_a",
+  "train_as_of": "2018-06-03",
+  "transactions": 9575,
+  "active_cards": 3748,
+  "excluded_confirmed_cards": 1346,
+  "daily_budget": 100,
+  "strategy_metrics": {
+    "R0": {
+      "eligible_cards": 2402,
+      "eligible_fraud_cards": 34,
+      "reviewed_cards": 100,
+      "fraud_cards_hit": 8,
+      "precision": 0.08,
+      "coverage": 0.23529411764705882
+    },
+    "R1": {
+      "eligible_cards": 2402,
+      "eligible_fraud_cards": 34,
+      "reviewed_cards": 100,
+      "fraud_cards_hit": 10,
+      "precision": 0.1,
+      "coverage": 0.29411764705882354
+    },
+    "R2": {
+      "eligible_cards": 2402,
+      "eligible_fraud_cards": 34,
+      "reviewed_cards": 100,
+      "fraud_cards_hit": 20,
+      "precision": 0.2,
+      "coverage": 0.5882352941176471
+    },
+    "R3": {
+      "eligible_cards": 2402,
+      "eligible_fraud_cards": 34,
+      "reviewed_cards": 100,
+      "fraud_cards_hit": 20,
+      "precision": 0.2,
+      "coverage": 0.5882352941176471
+    }
+  },
+  "selected_strategy": "R3",
+  "development_case_comparison": "R3",
+  "r1_only_hit_cards": 2,
+  "alternative_only_hit_cards": 12,
+  "case_rule": "Use the earliest day with exclusive hits in both directions, or the earliest day with the most available directions. Use the lowest card ID in each available direction. All transactions are simulated.",
+  "subgroups": "Card history is any transaction in [D-7d, D). Terminal history is any mature label in [D-14d, D-7d) for the strategy's representative transaction. Each history grouping partitions that strategy's eligible cards."
+}

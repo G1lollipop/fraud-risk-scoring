@@ -1,0 +1,64 @@
+[
+  {
+    "date": "2018-07-22",
+    "model_id": "model-d3ab0224de63a23a1726a3c4d73e477953deaf4e9115c4cf96896b067d6a323d",
+    "run_id": "run-a3f514b8e6e7ca962648851a0b9d6792e377bace5a0c55ab5bf4c1ca5710dcc5",
+    "pending": {
+      "run_id": "run-a3f514b8e6e7ca962648851a0b9d6792e377bace5a0c55ab5bf4c1ca5710dcc5",
+      "date": "2018-07-22",
+      "as_of": "2018-07-23",
+      "mature_on": "2018-07-30",
+      "eligible_cards": 1590,
+      "reviewed_cards": 100,
+      "status": "pending",
+      "fraud_cards_hit": null,
+      "eligible_fraud_cards": null,
+      "card_precision_at_100": null,
+      "fraud_card_coverage": null
+    },
+    "settled": {
+      "run_id": "run-a3f514b8e6e7ca962648851a0b9d6792e377bace5a0c55ab5bf4c1ca5710dcc5",
+      "date": "2018-07-22",
+      "as_of": "2018-07-30",
+      "mature_on": "2018-07-30",
+      "eligible_cards": 1590,
+      "reviewed_cards": 100,
+      "status": "settled",
+      "fraud_cards_hit": 10,
+      "eligible_fraud_cards": 17,
+      "card_precision_at_100": 0.1,
+      "fraud_card_coverage": 0.5882352941176471
+    }
+  },
+  {
+    "date": "2018-08-05",
+    "model_id": "model-72b4b549e5451e77693342306eeb73d8a58611705cf3c478fa7556871d984b32",
+    "run_id": "run-1c592301d6ac6a90aff570571389ce1c3b3b20f09500f5f8e08b9e91f5fc1aca",
+    "pending": {
+      "run_id": "run-1c592301d6ac6a90aff570571389ce1c3b3b20f09500f5f8e08b9e91f5fc1aca",
+      "date": "2018-08-05",
+      "as_of": "2018-08-06",
+      "mature_on": "2018-08-13",
+      "eligible_cards": 1391,
+      "reviewed_cards": 100,
+      "status": "pending",
+      "fraud_cards_hit": null,
+      "eligible_fraud_cards": null,
+      "card_precision_at_100": null,
+      "fraud_card_coverage": null
+    },
+    "settled": {
+      "run_id": "run-1c592301d6ac6a90aff570571389ce1c3b3b20f09500f5f8e08b9e91f5fc1aca",
+      "date": "2018-08-05",
+      "as_of": "2018-08-13",
+      "mature_on": "2018-08-13",
+      "eligible_cards": 1391,
+      "reviewed_cards": 100,
+      "status": "settled",
+      "fraud_cards_hit": 14,
+      "eligible_fraud_cards": 15,
+      "card_precision_at_100": 0.14,
+      "fraud_card_coverage": 0.9333333333333333
+    }
+  }
+]

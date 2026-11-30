@@ -1,0 +1,336 @@
+{
+  "phase": "final",
+  "configuration": {
+    "upstream_revision": "6e67dbd0a3bfe0d7ec33abc4bce5f37cd4ff0d6a",
+    "development_manifests_sha256": {
+      "sha256.json": "806c91262eb7df79e55631cb5b4c935c472326a8bf89d4e92b7216d8362d3a27",
+      "holdout_sha256.json": "20f1740bc35514cca028ebdcb448d99eb7a50843e9d6459119babfb6ea6041b6",
+      "development_sha256.json": "a7ea4a464cfbd8bb65d9171404f698fab71f6fa6b38a51a7427ff22257e53bc0"
+    },
+    "source_sha256": {
+      "fraudrisk/experiments.py": "aedb03e71256982102336a578874e5b9d0f8a318dba1ae82edafc00039e85e17",
+      "fraudrisk/core.py": "ea032eaebeebf5244e6d4ddc613951e22a7fa53c22a7275bd25494c14759a02e",
+      "handbook_data.py": "74b9983581d19efdd559b0e674342a1f6529c306626cf4e9abb07c95a07b68be",
+      "baseline.py": "3df9ac794e020e677fe9806a6e83aeee8fccd03142e5ca0c34a540d30cb3b569",
+      "compare_history.py": "7d581983734818c8a85eb0e34bf272f1b6e48ec9abed46230368a15c7c9fc644"
+    },
+    "scikit_learn": "1.9.0",
+    "pandas": "3.0.3",
+    "development_windows": [
+      [
+        "development_a",
+        "2018-06-03",
+        "2018-06-17"
+      ],
+      [
+        "development_b",
+        "2018-06-17",
+        "2018-07-01"
+      ],
+      [
+        "development_c",
+        "2018-07-01",
+        "2018-07-15"
+      ]
+    ],
+    "final_windows": [
+      [
+        "final_a",
+        "2018-07-22",
+        "2018-08-05"
+      ],
+      [
+        "final_b",
+        "2018-08-05",
+        "2018-08-19"
+      ]
+    ],
+    "selection_as_of": "2018-07-22",
+    "selection_rule": "Highest mean daily hits over development; ties go to the simplest strategy.",
+    "simplest_first": [
+      "R0",
+      "R1",
+      "R2",
+      "R3"
+    ],
+    "comparison_strategy": "R1",
+    "reference_strategy": "R0",
+    "daily_review_budget": 100,
+    "label_delay_days": 7,
+    "training_lookback_days": 35,
+    "training_label_rule": "Label availability must be strictly before training cutoff.",
+    "eligibility_rule": "Exclude cards with fraud labels available strictly before scoring-day close.",
+    "card_history_days": 7,
+    "terminal_history_day_offsets": [
+      -14,
+      -7
+    ],
+    "terminal_prior_weight": 20,
+    "feature_order": {
+      "R0": [
+        "amount"
+      ],
+      "R1": [
+        "amount",
+        "night",
+        "weekend",
+        "relative_amount"
+      ],
+      "R2": [
+        "amount",
+        "night",
+        "weekend",
+        "relative_amount",
+        "terminal_volume",
+        "terminal_fraud_rate"
+      ],
+      "R3": [
+        "amount",
+        "night",
+        "weekend",
+        "relative_amount",
+        "terminal_volume",
+        "terminal_fraud_rate"
+      ]
+    },
+    "logistic_regression": {
+      "C": 1.0,
+      "class_weight": null,
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": 0.0,
+      "max_iter": 500,
+      "n_jobs": null,
+      "penalty": "deprecated",
+      "random_state": null,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "hist_gradient_boosting": {
+      "learning_rate": 0.1,
+      "max_iter": 100,
+      "max_leaf_nodes": 15,
+      "early_stopping": false,
+      "random_state": 42
+    }
+  },
+  "data_manifest_sha256": {
+    "sha256.json": "806c91262eb7df79e55631cb5b4c935c472326a8bf89d4e92b7216d8362d3a27",
+    "holdout_sha256.json": "20f1740bc35514cca028ebdcb448d99eb7a50843e9d6459119babfb6ea6041b6",
+    "development_sha256.json": "a7ea4a464cfbd8bb65d9171404f698fab71f6fa6b38a51a7427ff22257e53bc0",
+    "final_sha256.json": "3575c4dc2a92da0cb7df53727123c272b9064e3feeca7dc8cd60f16be537bf1c"
+  },
+  "loaded_transactions": 1341934,
+  "selection_sha256": "d23baffab85a2210ad6271bc830676bb2200c9bee206e2c6dc818f9c990d733e",
+  "windows": {
+    "final_a": {
+      "cutoff": "2018-07-22",
+      "train_start": "2018-06-17",
+      "train_end_exclusive": "2018-07-15",
+      "train_transactions": 268528,
+      "train_fraud_transactions": 2390,
+      "score_start": "2018-07-22",
+      "score_end_exclusive": "2018-08-05",
+      "score_transactions_before_filter": 134020,
+      "strategies": {
+        "R3": {
+          "days": 14,
+          "eligible_card_days": 21202,
+          "reviewed_card_days": 1400,
+          "eligible_fraud_card_days": 282,
+          "fraud_card_days_hit": 202,
+          "mean_daily_fraud_cards_hit": 14.428571428571429,
+          "card_precision_at_100": 0.1442857142857143,
+          "fraud_card_coverage": 0.7163120567375887
+        },
+        "R1": {
+          "days": 14,
+          "eligible_card_days": 21202,
+          "reviewed_card_days": 1400,
+          "eligible_fraud_card_days": 282,
+          "fraud_card_days_hit": 86,
+          "mean_daily_fraud_cards_hit": 6.142857142857143,
+          "card_precision_at_100": 0.06142857142857143,
+          "fraud_card_coverage": 0.3049645390070922
+        },
+        "R0": {
+          "days": 14,
+          "eligible_card_days": 21202,
+          "reviewed_card_days": 1400,
+          "eligible_fraud_card_days": 282,
+          "fraud_card_days_hit": 73,
+          "mean_daily_fraud_cards_hit": 5.214285714285714,
+          "card_precision_at_100": 0.052142857142857144,
+          "fraud_card_coverage": 0.25886524822695034
+        }
+      },
+      "comparisons": [
+        {
+          "strategy": "R3",
+          "reference": "R1",
+          "net_fraud_card_days": 116,
+          "mean_daily_delta": 8.285714285714286,
+          "win_days": 14,
+          "tie_days": 0,
+          "loss_days": 0
+        },
+        {
+          "strategy": "R3",
+          "reference": "R0",
+          "net_fraud_card_days": 129,
+          "mean_daily_delta": 9.214285714285714,
+          "win_days": 14,
+          "tie_days": 0,
+          "loss_days": 0
+        },
+        {
+          "strategy": "R1",
+          "reference": "R0",
+          "net_fraud_card_days": 13,
+          "mean_daily_delta": 0.9285714285714286,
+          "win_days": 7,
+          "tie_days": 7,
+          "loss_days": 0
+        }
+      ]
+    },
+    "final_b": {
+      "cutoff": "2018-08-05",
+      "train_start": "2018-07-01",
+      "train_end_exclusive": "2018-07-29",
+      "train_transactions": 268043,
+      "train_fraud_transactions": 2375,
+      "score_start": "2018-08-05",
+      "score_end_exclusive": "2018-08-19",
+      "score_transactions_before_filter": 133888,
+      "strategies": {
+        "R3": {
+          "days": 14,
+          "eligible_card_days": 19004,
+          "reviewed_card_days": 1400,
+          "eligible_fraud_card_days": 234,
+          "fraud_card_days_hit": 166,
+          "mean_daily_fraud_cards_hit": 11.857142857142858,
+          "card_precision_at_100": 0.11857142857142858,
+          "fraud_card_coverage": 0.7094017094017094
+        },
+        "R1": {
+          "days": 14,
+          "eligible_card_days": 19004,
+          "reviewed_card_days": 1400,
+          "eligible_fraud_card_days": 234,
+          "fraud_card_days_hit": 58,
+          "mean_daily_fraud_cards_hit": 4.142857142857143,
+          "card_precision_at_100": 0.041428571428571426,
+          "fraud_card_coverage": 0.24786324786324787
+        },
+        "R0": {
+          "days": 14,
+          "eligible_card_days": 19004,
+          "reviewed_card_days": 1400,
+          "eligible_fraud_card_days": 234,
+          "fraud_card_days_hit": 51,
+          "mean_daily_fraud_cards_hit": 3.642857142857143,
+          "card_precision_at_100": 0.03642857142857143,
+          "fraud_card_coverage": 0.21794871794871795
+        }
+      },
+      "comparisons": [
+        {
+          "strategy": "R3",
+          "reference": "R1",
+          "net_fraud_card_days": 108,
+          "mean_daily_delta": 7.714285714285714,
+          "win_days": 14,
+          "tie_days": 0,
+          "loss_days": 0
+        },
+        {
+          "strategy": "R3",
+          "reference": "R0",
+          "net_fraud_card_days": 115,
+          "mean_daily_delta": 8.214285714285714,
+          "win_days": 14,
+          "tie_days": 0,
+          "loss_days": 0
+        },
+        {
+          "strategy": "R1",
+          "reference": "R0",
+          "net_fraud_card_days": 7,
+          "mean_daily_delta": 0.5,
+          "win_days": 7,
+          "tie_days": 6,
+          "loss_days": 1
+        }
+      ]
+    }
+  },
+  "combined": {
+    "score_transactions_before_filter": 267908,
+    "strategies": {
+      "R3": {
+        "days": 28,
+        "eligible_card_days": 40206,
+        "reviewed_card_days": 2800,
+        "eligible_fraud_card_days": 516,
+        "fraud_card_days_hit": 368,
+        "mean_daily_fraud_cards_hit": 13.142857142857142,
+        "card_precision_at_100": 0.13142857142857142,
+        "fraud_card_coverage": 0.7131782945736435
+      },
+      "R1": {
+        "days": 28,
+        "eligible_card_days": 40206,
+        "reviewed_card_days": 2800,
+        "eligible_fraud_card_days": 516,
+        "fraud_card_days_hit": 144,
+        "mean_daily_fraud_cards_hit": 5.142857142857143,
+        "card_precision_at_100": 0.05142857142857143,
+        "fraud_card_coverage": 0.27906976744186046
+      },
+      "R0": {
+        "days": 28,
+        "eligible_card_days": 40206,
+        "reviewed_card_days": 2800,
+        "eligible_fraud_card_days": 516,
+        "fraud_card_days_hit": 124,
+        "mean_daily_fraud_cards_hit": 4.428571428571429,
+        "card_precision_at_100": 0.04428571428571428,
+        "fraud_card_coverage": 0.24031007751937986
+      }
+    },
+    "comparisons": [
+      {
+        "strategy": "R3",
+        "reference": "R1",
+        "net_fraud_card_days": 224,
+        "mean_daily_delta": 8.0,
+        "win_days": 28,
+        "tie_days": 0,
+        "loss_days": 0
+      },
+      {
+        "strategy": "R3",
+        "reference": "R0",
+        "net_fraud_card_days": 244,
+        "mean_daily_delta": 8.714285714285714,
+        "win_days": 28,
+        "tie_days": 0,
+        "loss_days": 0
+      },
+      {
+        "strategy": "R1",
+        "reference": "R0",
+        "net_fraud_card_days": 20,
+        "mean_daily_delta": 0.7142857142857143,
+        "win_days": 14,
+        "tie_days": 13,
+        "loss_days": 1
+      }
+    ]
+  }
+}

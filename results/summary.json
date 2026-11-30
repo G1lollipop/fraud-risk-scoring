@@ -1,0 +1,10 @@
+{
+  "train_transactions": 268668,
+  "train_fraud_transactions": 1505,
+  "test_transactions_before_filter": 134581,
+  "test_days": 14,
+  "budget": 100,
+  "reviewed_card_days": 1400,
+  "fraud_card_days_hit": 126,
+  "mean_daily_fraud_cards_hit": 9.0
+}

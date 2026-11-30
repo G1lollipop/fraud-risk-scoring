@@ -1,0 +1,156 @@
+{
+  "revision": "6e67dbd0a3bfe0d7ec33abc4bce5f37cd4ff0d6a",
+  "hardware_and_runtime": {
+    "cpu": "AMD Ryzen 7 H 260 w/ Radeon 780M Graphics",
+    "logical_processors": 16,
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.6",
+    "pandas": "3.0.3",
+    "scikit_learn": "1.9.0",
+    "thread_limit": 1,
+    "threadpools": [
+      {
+        "internal_api": "mkl",
+        "num_threads": 1,
+        "version": "2025.0-Product"
+      },
+      {
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "version": null
+      },
+      {
+        "internal_api": "openmp",
+        "num_threads": 16,
+        "version": null
+      }
+    ]
+  },
+  "model_id": "model-d3ab0224de63a23a1726a3c4d73e477953deaf4e9115c4cf96896b067d6a323d",
+  "strategy": "R3",
+  "model_metadata": {
+    "inputs": {
+      "as_of": "2018-07-22",
+      "data": {
+        "end_exclusive": "2018-07-15",
+        "partitions": 105,
+        "revision": "6e67dbd0a3bfe0d7ec33abc4bce5f37cd4ff0d6a",
+        "sha256": "8764f9b036df60bdf988b976432914ba5770a031061bcc41cdfdb2c653489310",
+        "start": "2018-04-01"
+      },
+      "feature_order": [
+        "amount",
+        "night",
+        "weekend",
+        "relative_amount",
+        "terminal_volume",
+        "terminal_fraud_rate"
+      ],
+      "implementation_sha256": "3dc69c27be0f183a789cff7d376612024de34643546b0d554a4bc75a4a1176b9",
+      "library_versions": {
+        "joblib": "1.5.3",
+        "numpy": "2.4.6",
+        "pandas": "3.0.3",
+        "python": "3.14.6",
+        "scikit-learn": "1.9.0"
+      },
+      "schema_version": 1,
+      "selection_sha256": "d23baffab85a2210ad6271bc830676bb2200c9bee206e2c6dc818f9c990d733e",
+      "strategy": "R3",
+      "train_end_exclusive": "2018-07-15",
+      "train_start": "2018-06-17"
+    },
+    "model_id": "model-d3ab0224de63a23a1726a3c4d73e477953deaf4e9115c4cf96896b067d6a323d",
+    "model_sha256": "ede139f0f06f16203b39ab0fb7cd54c0150ca7382efc19e4e3d513de81fa6325",
+    "train_fraud_transactions": 2390,
+    "train_transactions": 268528
+  },
+  "train_as_of": "2018-07-22",
+  "score_start": "2018-07-22",
+  "score_end_exclusive": "2018-07-29",
+  "cache": "data\\raw",
+  "replay_queue": "results\\forward_v1\\final\\review_queue.csv",
+  "replay_queue_sha256": "dc45cc865d092460dd44a12e0091aacdb15aa1d6baffd5be1eda1f362128048b",
+  "replay_metrics": "results\\forward_v1\\final\\daily_metrics.csv",
+  "replay_metrics_sha256": "a99b89a0b8ff7825077d6ae46efc5bea228b1d5efd8af0154a1a3478e3fa9a7e",
+  "reproduce": [
+    "python",
+    "-m",
+    "fraudrisk.benchmark",
+    "--selection",
+    "results\\forward_v1\\selection.json",
+    "--train-as-of",
+    "2018-07-22",
+    "--score-start",
+    "2018-07-22",
+    "--score-end",
+    "2018-07-29",
+    "--cache",
+    "data\\raw",
+    "--replay-queue",
+    "results\\forward_v1\\final\\review_queue.csv",
+    "--replay-metrics",
+    "results\\forward_v1\\final\\daily_metrics.csv",
+    "--threads",
+    "1",
+    "--output",
+    "results\\acceptance_2026-11-29\\batch_benchmark"
+  ],
+  "measurement_scope": "Three full rounds on fresh run stores with the identical trained model bundle. In-process wall time includes historical partition I/O from the verified local cache, feature computation, prediction, ranking, output validation and publication. Training, model copy, process imports, replay comparison and the untimed fault/retry exercise are outside the measured interval. The OS file cache was not flushed. Model and manifest reads before partition loading are included in total. Throughput uses scoring-day transactions divided by total elapsed scoring time.",
+  "matched_replay_dates": [
+    "2018-07-22",
+    "2018-07-23",
+    "2018-07-24",
+    "2018-07-25",
+    "2018-07-26",
+    "2018-07-27",
+    "2018-07-28"
+  ],
+  "all_rounds_published_identical_queue_bytes": true,
+  "median_round_seconds": 45.42630129999998,
+  "worst_round_seconds": 45.67834950000179,
+  "median_day_seconds": 6.484794900001361,
+  "worst_day_seconds": 6.9755380999995396,
+  "median_round_transactions_per_second": 1470.7778993223917,
+  "lowest_round_transactions_per_second": 1462.662305694679,
+  "median_round_phase_seconds": {
+    "load": 43.63726630000019,
+    "feature": 0.62065199999779,
+    "prediction": 0.5807730999968044,
+    "ranking": 0.0502459999970597,
+    "publish": 0.2548700000024837
+  },
+  "publication_and_evaluation_check": {
+    "run_id": "run-a3f514b8e6e7ca962648851a0b9d6792e377bace5a0c55ab5bf4c1ca5710dcc5",
+    "interrupted_publication_left_no_run": true,
+    "recovered_queue_byte_identical": true,
+    "idempotent_rescore_reused_run": true,
+    "pending_evaluation": {
+      "run_id": "run-a3f514b8e6e7ca962648851a0b9d6792e377bace5a0c55ab5bf4c1ca5710dcc5",
+      "date": "2018-07-22",
+      "as_of": "2018-07-29",
+      "mature_on": "2018-07-30",
+      "eligible_cards": 1590,
+      "reviewed_cards": 100,
+      "status": "pending",
+      "fraud_cards_hit": null,
+      "eligible_fraud_cards": null,
+      "card_precision_at_100": null,
+      "fraud_card_coverage": null
+    },
+    "settled_evaluation": {
+      "run_id": "run-a3f514b8e6e7ca962648851a0b9d6792e377bace5a0c55ab5bf4c1ca5710dcc5",
+      "date": "2018-07-22",
+      "as_of": "2018-07-30",
+      "mature_on": "2018-07-30",
+      "eligible_cards": 1590,
+      "reviewed_cards": 100,
+      "status": "settled",
+      "fraud_cards_hit": 10,
+      "eligible_fraud_cards": 17,
+      "card_precision_at_100": 0.1,
+      "fraud_card_coverage": 0.5882352941176471
+    },
+    "settled_metrics_match_replay": true
+  }
+}

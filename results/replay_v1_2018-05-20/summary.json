@@ -1,0 +1,29 @@
+{
+  "train_transactions": 268668,
+  "train_fraud_transactions": 1505,
+  "train_cutoff": "2018-05-06",
+  "train_start": "2018-04-01",
+  "train_end_exclusive": "2018-04-29",
+  "score_start": "2018-05-20",
+  "score_end_exclusive": "2018-05-21",
+  "data_start": "2018-04-01",
+  "data_revision": "6e67dbd0a3bfe0d7ec33abc4bce5f37cd4ff0d6a",
+  "holdout_start": "2018-05-20",
+  "holdout_last_day": "2018-05-20",
+  "holdout_transactions": 9743,
+  "test_days": 1,
+  "daily_budget": 100,
+  "baseline": {
+    "reviewed_card_days": 100,
+    "fraud_card_days_hit": 10,
+    "mean_daily_hits": 10.0,
+    "card_precision_at_100": 0.1
+  },
+  "with_history": {
+    "reviewed_card_days": 100,
+    "fraud_card_days_hit": 11,
+    "mean_daily_hits": 11.0,
+    "card_precision_at_100": 0.11
+  },
+  "mean_additional_hits_per_day": 1.0
+}

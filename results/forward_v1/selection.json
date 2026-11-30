@@ -1,0 +1,136 @@
+{
+  "selected_strategy": "R3",
+  "comparison_strategy": "R1",
+  "reference_strategy": "R0",
+  "selection_as_of": "2018-07-22",
+  "selection_reason": "Highest mean daily hits over development; ties go to the simplest strategy.",
+  "development_mean_daily_fraud_cards_hit": {
+    "R0": 6.0476190476190474,
+    "R1": 7.142857142857143,
+    "R2": 17.261904761904763,
+    "R3": 19.071428571428573
+  },
+  "configuration": {
+    "upstream_revision": "6e67dbd0a3bfe0d7ec33abc4bce5f37cd4ff0d6a",
+    "development_manifests_sha256": {
+      "sha256.json": "806c91262eb7df79e55631cb5b4c935c472326a8bf89d4e92b7216d8362d3a27",
+      "holdout_sha256.json": "20f1740bc35514cca028ebdcb448d99eb7a50843e9d6459119babfb6ea6041b6",
+      "development_sha256.json": "a7ea4a464cfbd8bb65d9171404f698fab71f6fa6b38a51a7427ff22257e53bc0"
+    },
+    "source_sha256": {
+      "fraudrisk/experiments.py": "aedb03e71256982102336a578874e5b9d0f8a318dba1ae82edafc00039e85e17",
+      "fraudrisk/core.py": "ea032eaebeebf5244e6d4ddc613951e22a7fa53c22a7275bd25494c14759a02e",
+      "handbook_data.py": "74b9983581d19efdd559b0e674342a1f6529c306626cf4e9abb07c95a07b68be",
+      "baseline.py": "3df9ac794e020e677fe9806a6e83aeee8fccd03142e5ca0c34a540d30cb3b569",
+      "compare_history.py": "7d581983734818c8a85eb0e34bf272f1b6e48ec9abed46230368a15c7c9fc644"
+    },
+    "scikit_learn": "1.9.0",
+    "pandas": "3.0.3",
+    "development_windows": [
+      [
+        "development_a",
+        "2018-06-03",
+        "2018-06-17"
+      ],
+      [
+        "development_b",
+        "2018-06-17",
+        "2018-07-01"
+      ],
+      [
+        "development_c",
+        "2018-07-01",
+        "2018-07-15"
+      ]
+    ],
+    "final_windows": [
+      [
+        "final_a",
+        "2018-07-22",
+        "2018-08-05"
+      ],
+      [
+        "final_b",
+        "2018-08-05",
+        "2018-08-19"
+      ]
+    ],
+    "selection_as_of": "2018-07-22",
+    "selection_rule": "Highest mean daily hits over development; ties go to the simplest strategy.",
+    "simplest_first": [
+      "R0",
+      "R1",
+      "R2",
+      "R3"
+    ],
+    "comparison_strategy": "R1",
+    "reference_strategy": "R0",
+    "daily_review_budget": 100,
+    "label_delay_days": 7,
+    "training_lookback_days": 35,
+    "training_label_rule": "Label availability must be strictly before training cutoff.",
+    "eligibility_rule": "Exclude cards with fraud labels available strictly before scoring-day close.",
+    "card_history_days": 7,
+    "terminal_history_day_offsets": [
+      -14,
+      -7
+    ],
+    "terminal_prior_weight": 20,
+    "feature_order": {
+      "R0": [
+        "amount"
+      ],
+      "R1": [
+        "amount",
+        "night",
+        "weekend",
+        "relative_amount"
+      ],
+      "R2": [
+        "amount",
+        "night",
+        "weekend",
+        "relative_amount",
+        "terminal_volume",
+        "terminal_fraud_rate"
+      ],
+      "R3": [
+        "amount",
+        "night",
+        "weekend",
+        "relative_amount",
+        "terminal_volume",
+        "terminal_fraud_rate"
+      ]
+    },
+    "logistic_regression": {
+      "C": 1.0,
+      "class_weight": null,
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": 0.0,
+      "max_iter": 500,
+      "n_jobs": null,
+      "penalty": "deprecated",
+      "random_state": null,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "hist_gradient_boosting": {
+      "learning_rate": 0.1,
+      "max_iter": 100,
+      "max_leaf_nodes": 15,
+      "early_stopping": false,
+      "random_state": 42
+    }
+  },
+  "development_artifacts_sha256": {
+    "daily_metrics.csv": "b090e0bd8b519e5729caf6fbbaf107d004730f025a5e4f958ecd225f5db43f0a",
+    "review_queue.csv": "45c4839bc5b2e10f12b3b482a0fba44dbef2911e249350934f492d8a1af5d15e",
+    "paired_deltas.csv": "d42c56dbc527772fc9c80436801c3fe9c6c59f47779d92f497134b3f08add24c",
+    "summary.json": "7eec5b8b82c29013387be24a1cbef92fc538a247a2eb2161aa9d903e99db8846"
+  }
+}

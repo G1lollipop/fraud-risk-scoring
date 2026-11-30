@@ -1,0 +1,37 @@
+{
+  "inputs": {
+    "as_of": "2018-07-22",
+    "data": {
+      "end_exclusive": "2018-07-15",
+      "partitions": 105,
+      "revision": "6e67dbd0a3bfe0d7ec33abc4bce5f37cd4ff0d6a",
+      "sha256": "8764f9b036df60bdf988b976432914ba5770a031061bcc41cdfdb2c653489310",
+      "start": "2018-04-01"
+    },
+    "feature_order": [
+      "amount",
+      "night",
+      "weekend",
+      "relative_amount",
+      "terminal_volume",
+      "terminal_fraud_rate"
+    ],
+    "implementation_sha256": "3dc69c27be0f183a789cff7d376612024de34643546b0d554a4bc75a4a1176b9",
+    "library_versions": {
+      "joblib": "1.5.3",
+      "numpy": "2.4.6",
+      "pandas": "3.0.3",
+      "python": "3.14.6",
+      "scikit-learn": "1.9.0"
+    },
+    "schema_version": 1,
+    "selection_sha256": "d23baffab85a2210ad6271bc830676bb2200c9bee206e2c6dc818f9c990d733e",
+    "strategy": "R3",
+    "train_end_exclusive": "2018-07-15",
+    "train_start": "2018-06-17"
+  },
+  "model_id": "model-d3ab0224de63a23a1726a3c4d73e477953deaf4e9115c4cf96896b067d6a323d",
+  "model_sha256": "ede139f0f06f16203b39ab0fb7cd54c0150ca7382efc19e4e3d513de81fa6325",
+  "train_fraud_transactions": 2390,
+  "train_transactions": 268528
+}

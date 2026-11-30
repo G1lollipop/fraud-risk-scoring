@@ -1,0 +1,9 @@
+date,strategy,history,has_history,eligible_cards,eligible_fraud_cards,reviewed_cards,fraud_cards_hit
+2018-06-04,R1,card_has_history,False,24,1,1,0
+2018-06-04,R1,card_has_history,True,2378,33,99,10
+2018-06-04,R1,terminal_has_history,False,3,0,0,0
+2018-06-04,R1,terminal_has_history,True,2399,34,100,10
+2018-06-04,R3,card_has_history,False,24,1,1,1
+2018-06-04,R3,card_has_history,True,2378,33,99,19
+2018-06-04,R3,terminal_has_history,False,2,0,0,0
+2018-06-04,R3,terminal_has_history,True,2400,34,100,20

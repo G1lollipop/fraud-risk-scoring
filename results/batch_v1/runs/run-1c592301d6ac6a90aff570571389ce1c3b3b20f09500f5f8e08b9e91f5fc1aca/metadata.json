@@ -1,0 +1,23 @@
+{
+  "date": "2018-08-05",
+  "day_transactions": 9527,
+  "eligible_cards": 1391,
+  "inputs": {
+    "budget": 100,
+    "data": {
+      "end_exclusive": "2018-08-06",
+      "partitions": 127,
+      "revision": "6e67dbd0a3bfe0d7ec33abc4bce5f37cd4ff0d6a",
+      "sha256": "413cca38a38db317c8488e638b2b77691be4b3f91e43e1307c06462046f9c713",
+      "start": "2018-04-01"
+    },
+    "date": "2018-08-05",
+    "model_id": "model-72b4b549e5451e77693342306eeb73d8a58611705cf3c478fa7556871d984b32",
+    "model_sha256": "8e376b71a1b8a201819059cece11da5f9559ba6c358d48b3fd11364626b20fc6",
+    "schema_version": 1
+  },
+  "loaded_transactions": 1217573,
+  "queue_sha256": "1db29b89fc78a28d698b32a0aeedde232b31271ea335b50ed63c2c88ac71d772",
+  "reviewed_cards": 100,
+  "run_id": "run-1c592301d6ac6a90aff570571389ce1c3b3b20f09500f5f8e08b9e91f5fc1aca"
+}
