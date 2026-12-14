@@ -1,10 +1,16 @@
 # Fraud risk scoring under a daily card-review budget
 
-A reviewer can investigate 100 distinct cards per day. Each simulated transaction gets a risk score. At day close, the highest-scoring eligible transaction represents its card. Fraud labels arrive seven days after each transaction. A hit means that a reviewed card had **at least one fraudulent transaction that day**. The same card can contribute a hit on multiple days.
+Which 100 cards should an analyst investigate today if confirmed fraud reports arrive a week late? This Python and scikit-learn pipeline scores simulated transactions, ranks distinct cards at day close and waits for labels to mature before evaluating each queue.
+
+Adding terminal history and switching from logistic regression to gradient boosting raised **card Precision@100 from 5.14% to 13.14%** over 28 simulated days. Each model had the same daily review budget.
+
+[Feature and model code](fraudrisk/core.py) · [Daily batch jobs](fraudrisk/batch.py) · [Daily results](results/forward_v1/final/daily_metrics.csv) · [Reproduce the experiments](#reproduce-the-experiments)
 
 [中文基线教程：从一笔交易到每天的审核名单](README.zh-CN.md)
 
 ## Forward evaluation
+
+The highest-scoring eligible transaction represents each card. A hit means that a reviewed card had **at least one fraudulent transaction that day**. The same card can contribute a hit on multiple days.
 
 On **267,908 simulated transactions** across two forward windows, histogram gradient boosting (R3) identified **368 fraud-positive card-days**, compared with **144** for logistic regression with card spending history (R1). Each strategy used the same 2,800 review slots. R3 found more fraud-positive cards on all 28 days.
 
@@ -14,7 +20,7 @@ On **267,908 simulated transactions** across two forward windows, histogram grad
 | Aug 5–18 | 133,888 | 51 | 58 | 166 | +108 | +7.71 |
 | **Combined** | **267,908** | **124** | **144** | **368** | **+224** | **+8.00** |
 
-Card Precision@100 increased from **5.14% to 13.14%**. Of the 516 eligible fraud-positive card-days, R1 covered 27.91% and R3 covered 71.32%. All labels from the last scoring day, August 18, were available by August 26 at midnight. [Per-day counts and denominators](results/forward_v1/final/daily_metrics.csv) · [Ranked cards and representative transactions](results/forward_v1/final/review_queue.csv) · [Training windows, totals and win/tie/loss counts](results/forward_v1/final/summary.json)
+Of the 516 eligible fraud-positive card-days, R1 covered 27.91% and R3 covered 71.32%. All labels from the last scoring day, August 18, were available by August 26 at midnight. [Per-day counts and denominators](results/forward_v1/final/daily_metrics.csv) · [Ranked cards and representative transactions](results/forward_v1/final/review_queue.csv) · [Training windows, totals and win/tie/loss counts](results/forward_v1/final/summary.json)
 
 ![Cumulative additional fraud-positive card-days identified by R3 over R1 across both 14-day windows](results/forward_v1/evidence/final_cumulative_net_hits.png)
 
